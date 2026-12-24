@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="../shared/kids.css?v=20261128">
+<link rel="stylesheet" href="../shared/kids.css?v=20261224">
 <style>
 .board{background:#DDF5EC;touch-action:none;display:grid;grid-template-rows:auto 1fr;justify-items:center}
 .want{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 10px 4px}
@@ -22,7 +22,7 @@
   <div class="board" id="board"><div class="want" id="want"></div><div id="well"><canvas id="cv"></canvas></div>
     <div class="overlay" id="ov"><p class="msg">おそろいつなぎ</p><p class="sub">おなじ えを ゆびで 3つ いじょう つないで<br>ちゅうもんの かずを あつめよう（ななめも OK）</p><button class="big" id="go" type="button">はじめる</button></div></div>
 </div>
-<script src="../shared/kids.js?v=20261128"></script>
+<script src="../shared/kids.js?v=20261224"></script>
 <script>
 document.getElementById('home').innerHTML=Kids.homeIcon;
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),C=6,R=7;

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>もこもこ グランプリ｜ぱぱっとあそび</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="../shared/kids.css?v=20261224">
+<link rel="stylesheet" href="kart/kart.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas><canvas id="lines"></canvas>
+<section class="scr" id="title" hidden>
+  <a class="k-home" href="../index.html" aria-label="おうちへ もどる"></a><button class="k-snd snd" aria-label="おと"></button>
+  <h1 class="logo"><span>もこもこ</span><b>グランプリ</b></h1>
+  <button class="cta" id="bStart">あそぶ</button>
+</section>
+<section class="scr" id="garage" hidden>
+  <header><button class="back" id="bGarBack" aria-label="もどる"></button><h2>だれで はしる？</h2></header>
+  <div class="gpanel">
+    <div class="who"><h3 id="cname"></h3><p id="csay"></p></div>
+    <div class="faces" id="faces"></div>
+    <div class="kt"><button class="arr" id="kPrev" aria-label="まえの カート"></button><div><b id="kname"></b><span id="ksay"></span></div><button class="arr r" id="kNext" aria-label="つぎの カート"></button></div>
+    <div class="bars" id="bars"></div>
+    <button class="cta" id="bGarOk">これに する！</button>
+  </div>
+</section>
+<section class="scr" id="courses" hidden>
+  <header><button class="back" id="bCrsBack" aria-label="もどる"></button><h2>どこを はしる？</h2><button class="tog asb">おたすけ ハンドル</button></header>
+  <div class="cwrap"><div class="lvs" id="lvs"></div>
+  <button class="cup" id="bCup"><svg viewBox="0 0 100 100"><path d="M28 16h44v22q0 24-22 26-22-2-22-26z" fill="#ffd23f"/><path d="M28 22H14q0 22 17 24M72 22h14q0 22-17 24" fill="none" stroke="#ffb01f" stroke-width="7"/><path d="M45 62h10v14H45z" fill="#ffb01f"/><rect x="30" y="75" width="40" height="12" rx="4" fill="#fff"/><path d="M50 24l4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1z" fill="#fff"/></svg><span><b>グランプリ</b><small id="cupinfo"></small></span></button>
+  <div class="clist" id="clist"></div></div>
+</section>
+<section class="scr" id="result" hidden><div class="rpanel"><h2 id="rtitle"></h2><p class="rtime" id="rtime"></p><ol id="rlist"></ol><div class="row"><button class="sec" id="bSel">コースを えらぶ</button><button class="cta" id="bNext"></button></div></div></section>
+<section class="scr" id="podium" hidden><h2 id="ptitle"></h2><div class="pbot"><ol id="plist"></ol><button class="cta" id="bPodOk">おしまい</button></div></section>
+<div id="hud" hidden>
+  <div class="tl"><button id="bPause" aria-label="とめる"></button><div id="pos"></div></div>
+  <div class="tc"><div id="lap"></div><div id="time"></div><div id="stars"></div></div>
+  <canvas id="map"></canvas>
+  <div id="intro"></div><div id="toast" class="toast"></div><div id="count"></div>
+  <div id="wheel" aria-label="ハンドル"><i class="a"></i><i class="b"></i><em></em></div>
+  <button id="bItem" aria-label="アイテム"></button><button id="bDrift" aria-label="ドリフト"><span>ドリフト</span></button>
+</div>
+<div id="pause" hidden><div class="ppanel"><h2>ひとやすみ</h2><button class="cta" id="bResume">つづける</button><div class="row"><button class="sec" id="bRetry">はじめから</button><button class="sec" id="bQuit">やめる</button></div><div class="row"><button class="tog asb">おたすけ ハンドル</button><button class="k-snd in snd" aria-label="おと"></button></div></div></div>
+<div id="wipe"></div>
+<div id="boot"><b>じゅんびちゅう…</b></div><div id="nogl" hidden>この きかいでは 3Dが うごかないみたい。<br><a href="race.html">びゅんびゅん レースで あそぶ</a></div>
+<script src="../shared/kids.js?v=20261224"></script>
+<script type="module" src="kart/main.js?v=1"></script>
+</body>
+</html>

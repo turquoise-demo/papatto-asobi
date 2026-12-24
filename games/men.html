@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>めんめん クッキング｜ぱぱっとあそび</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="../shared/kids.css?v=20261128">
+<link rel="stylesheet" href="../shared/kids.css?v=20261224">
 <style>
 .board{background:#FFF3E2;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:10px;box-sizing:border-box}
 .dishwrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
@@ -24,7 +24,7 @@
 .opt canvas{width:44px;height:38px}
 .opt i{display:block;width:34px;height:34px;border-radius:50%;border:3px solid rgba(0,0,0,.1)}
 .opt b{font-weight:800}
-.opt.big{grid-column:span 2}
+.opts:has(.opt.big){grid-template-columns:1fr 1fr}
 .cnt{position:relative}.cnt em{position:absolute;right:-4px;top:-4px;background:#E8342E;color:#fff;font-style:normal;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center}
 .acts{display:flex;gap:8px;padding:8px;border-top:2px solid #F4EBDD}
 .acts button{border:0;border-radius:14px;padding:10px 12px;font-size:15px;background:#F4EBDD}
@@ -66,7 +66,7 @@
     <div class="overlay" id="ov" hidden></div>
   </div>
 </div>
-<script src="../shared/kids.js?v=20261128"></script>
+<script src="../shared/kids.js?v=20261224"></script>
 <script>
 document.getElementById('home').innerHTML=Kids.homeIcon;
 const $=i=>document.getElementById(i),cv=$('dish'),c=cv.getContext('2d');

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>いくつ かな｜ぱぱっとあそび</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="../shared/kids.css?v=20261128">
+<link rel="stylesheet" href="../shared/kids.css?v=20261224">
 <style>
 .board{background:#FFF6C7;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:14px;box-sizing:border-box}
 .q{margin:0;text-align:center;font-size:clamp(20px,3.4vw,30px)}
@@ -35,7 +35,7 @@
     <div class="ans" id="ans"></div>
   </div>
 </div>
-<script src="../shared/kids.js?v=20261128"></script>
+<script src="../shared/kids.js?v=20261224"></script>
 <script>
 document.getElementById('home').innerHTML=Kids.homeIcon;
 const YOMI=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう','じゅう'];
@@ -60,7 +60,7 @@ function pick(b,v){
   if(v===ans){busy=true;streak++;Kids.yay(streak%5===0);Kids.say(`せいかい！ ${YOMI[ans]}`);draw();b.style.transform='scale(1.15)';setTimeout(q,1500);}
   else{Kids.oops();Kids.shake(b);Kids.say('かぞえて みよう');}
 }
-function draw(){document.getElementById('stars').innerHTML=Kids.icon('star').repeat(streak%5||(streak?5:0))||'<span style="font-size:15px;color:#6B7590">ほしを あつめよう</span>';}
+function draw(){document.getElementById('stars').innerHTML=Kids.icon('star').repeat(streak%5||(streak?5:0))||'<span style="font-size:14px;color:#fff">ほしを あつめよう</span>';}
 document.getElementById('lv').onclick=()=>{max=max===5?10:5;document.getElementById('lvl').textContent=max===5?'1〜5':'1〜10';Kids.blip();q();};
 draw();q();
 </script>

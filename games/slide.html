@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>スライド パズル｜ぱぱっとあそび</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="../shared/kids.css?v=20261128">
+<link rel="stylesheet" href="../shared/kids.css?v=20261224">
 <style>@media(max-width:600px){.title{font-size:17px;white-space:nowrap}.score{font-size:15px;padding:4px 10px;white-space:nowrap}.topbar{gap:6px;flex-wrap:nowrap}}.board{background:#FFF0D9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;touch-action:none}#pz{position:relative;background:#8D5A3B;border-radius:14px;box-shadow:0 6px 0 #6E4429;touch-action:none}.tl{position:absolute;border-radius:8px;transition:left .14s,top .14s;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);border:0;padding:0}.tl span{position:absolute;left:5px;top:3px;font-size:13px;color:#fff;text-shadow:0 1px 2px #000}.mini{display:flex;gap:10px;align-items:center}.mini canvas{width:84px;height:84px;border-radius:10px;border:3px solid #fff}.pics{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pics button{border:4px solid transparent;border-radius:14px;padding:0;overflow:hidden;width:76px;height:76px;background:#fff}.pics button.on{border-color:#F7931E}.pics canvas{width:100%;height:100%;display:block}@media (orientation:landscape) and (max-height:540px){.board{flex-direction:row;gap:20px}.mini{flex-direction:column;text-align:center;font-size:14px}.mini canvas{width:96px;height:96px}.pics button{width:58px;height:58px}}
 </style>
 </head><body>
 <div class="app"><div class="topbar"><a class="home" href="../index.html" aria-label="おうちへ もどる" id="home"></a><h1 class="title">スライド パズル</h1><button class="hbtn" id="num" type="button">すうじ</button><div class="score"><b id="mv">0</b>て</div></div>
 <div class="board" id="board"><div class="mini"><canvas id="pv" width="240" height="240"></canvas><span>この えに<br>もどそう！</span></div><div id="pz"></div>
 <div class="overlay" id="ov"><p class="msg">スライド パズル</p><p class="sub">あいている ところの となりを タッチして<br>えを もとに もどそう</p><div class="pics" id="pics"></div><div class="choices" id="ch"></div></div></div></div>
-<script src="../shared/kids.js?v=20261128"></script>
+<script src="../shared/kids.js?v=20261224"></script>
 <script>document.getElementById("home").innerHTML=Kids.homeIcon;const $=i=>document.getElementById(i);
 // 絵はプログラムで描く（6まい）
 const PICS=[

@@ -6,58 +6,78 @@
 <title>ぱぱっとあそび</title>
 <meta name="description" content="こどもが ひとりで えらべる、こうこく なしの あそびば。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
-<link rel="stylesheet" href="shared/kids.css?v=20261128">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="shared/kids.css?v=20261224">
 <style>
-body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.wrap{min-height:100%;box-sizing:border-box;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(28px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
-h1{margin:6px 0 4px;color:#fff;font-size:clamp(28px,5vw,44px);letter-spacing:.05em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1 .dots{display:inline-flex;gap:6px}
-h1 .dots i{width:16px;height:16px;border-radius:50%;display:block}
-.lead{color:#DCE6FF;margin:0 0 22px;font-weight:500;font-size:16px}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:26px;padding:18px 14px 16px;box-shadow:0 6px 0 var(--frame-deep);transition:transform .15s}
-.tile:hover{transform:translateY(-4px) rotate(-1deg)}
-.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--frame-deep)}
-.pic{width:100%;max-width:100%;aspect-ratio:4/3;border-radius:18px;display:flex;align-items:center;justify-content:center}
-.pic{overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
-.pic svg{width:72%;height:72%}
-.tile b{font-size:22px;letter-spacing:.06em}
-.tile span{font-size:13px;color:var(--muted);font-weight:500;text-align:center}
-.tile:nth-child(odd):hover{transform:translateY(-4px) rotate(1deg)}
-.grp{color:#fff;font-size:20px;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;letter-spacing:.06em}
-.grp small{font-size:13px;color:#FFC83D}
-.wrap>.grp:first-of-type{margin-top:0}
-.tile .lv{color:#E0A800;font-size:14px;letter-spacing:2px}
-footer{margin-top:28px;color:#C9D6FF;font-size:12px;font-weight:500;text-align:center}
-@media (orientation:landscape) and (max-height:540px){.wrap{max-width:none;padding-top:max(10px,env(safe-area-inset-top,0px))}h1{font-size:26px;margin:0}.lead{margin:0 0 10px;font-size:14px}.grp{margin:16px 0 8px;font-size:18px}.games{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tile{padding:10px 8px;border-radius:18px;gap:6px}.pic{border-radius:12px}.tile b{font-size:15px;letter-spacing:0;text-align:center}.tile span{font-size:11px}}
-@media (max-width:520px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:12px 10px;border-radius:20px}.tile b{font-size:16px;letter-spacing:0;text-align:center}.tile span{font-size:11px}}
+/* ホーム：左（たて持ちは下）に ジャンルの ボタン、右に 看板と ゲームの一覧 */
+body{transition:none}
+.shell{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.rail{display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.4vh,12px);padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(20,28,64,.3)}
+.tab{border:0;background:none;padding:4px;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:13px;transition:transform .15s}
+.tab .ic{width:clamp(38px,8.6vh,62px);height:clamp(38px,8.6vh,62px);border-radius:32%;background:linear-gradient(160deg,var(--a),var(--b));border:4px solid rgba(255,255,255,.55);box-sizing:border-box;display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,1.8,.5,1)}
+.tab svg{width:66%;height:66%}
+.tab[aria-selected=true] .ic{border-color:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 0 0 4px #FFC83D,0 7px 14px rgba(20,28,64,.4)}
+.tab[aria-selected=true]{font-weight:900}
+.tab:active .ic{transform:scale(.92)}
+.view{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) max(30px,env(safe-area-inset-bottom,0px)) 22px;scrollbar-width:none}.view::-webkit-scrollbar{display:none}
+.in{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{margin:0 auto 0 0;font-size:clamp(25px,4.6vw,44px);line-height:1.1;font-weight:900;letter-spacing:0;display:flex}
+.logo i{font-style:normal;-webkit-text-stroke:.22em var(--navy);paint-order:stroke fill;display:inline-block;animation:hopin .5s cubic-bezier(.2,1.7,.5,1) backwards;animation-delay:calc(var(--i)*.045s);margin-right:.02em}
+@keyframes hopin{from{transform:translateY(-34px) rotate(-14deg);opacity:0}}
+.snd{width:50px;height:50px;border-radius:17px;border:0;background:#fff;box-shadow:var(--drop);display:grid;place-items:center;flex:none;padding:0}.snd svg{width:28px;height:28px}.snd[aria-pressed=false] .w{display:none}.snd[aria-pressed=true] .x{display:none}
+.hero{position:relative;display:block;height:clamp(180px,43vh,390px);border-radius:32px;border:6px solid #fff;overflow:hidden;box-shadow:0 8px 0 rgba(20,28,64,.36),0 22px 40px rgba(20,28,64,.3);text-decoration:none;color:#fff;background:#8fd0ff;transition:transform .15s;animation:rise .45s backwards}
+.hero:active{transform:translateY(5px)}
+.hero img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:72% 62%;animation:kb 9s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.07) translateX(-1.4%)}}
+.hero .t{position:absolute;left:clamp(14px,2.6vw,34px);top:50%;transform:translateY(-54%) rotate(-3deg);line-height:1.02;font-weight:900}
+.hero .t span,.hero .t b{display:block;-webkit-text-stroke:.24em var(--navy);paint-order:stroke fill}.hero .t span{font-size:clamp(20px,3.3vw,40px)}.hero .t b{font-size:clamp(34px,6.5vw,82px);color:#FFCF33;font-weight:900}
+.hero .go{position:absolute;left:clamp(16px,2.8vw,38px);bottom:clamp(12px,3.4vh,28px);font-size:clamp(16px,2.2vw,24px);padding:.45em 1.5em;animation:puls 1.5s infinite}@keyframes puls{50%{transform:scale(1.06)}}
+.rib{position:absolute;right:-6px;top:12px;background:#FF3D7F;color:#fff;font-size:13px;padding:5px 16px 5px 12px;border-radius:999px 0 0 999px;z-index:2;font-weight:900}
+.grp{color:#fff;font-size:clamp(20px,3vw,28px);margin:24px 0 13px;display:flex;align-items:center;gap:10px;line-height:1.2;-webkit-text-stroke:.22em var(--navy);paint-order:stroke fill}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px 16px;grid-auto-flow:dense}
+.tile{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border-radius:26px;padding:6px;box-shadow:0 7px 0 rgba(20,28,64,.34);transition:transform .2s cubic-bezier(.2,1.7,.5,1);animation:rise .4s cubic-bezier(.2,1.4,.5,1) backwards;animation-delay:calc(var(--i)*.03s)}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px) scale(1.035);z-index:1}
+.tile:active{transform:translateY(5px) scale(.97);box-shadow:0 2px 0 rgba(20,28,64,.34)}
+.pic{position:relative;aspect-ratio:4/3;flex:1 0 auto;border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-conic-gradient(from 6deg at 50% 60%,rgba(255,255,255,.34) 0 12deg,transparent 12deg 24deg),radial-gradient(circle at 50% 110%,rgba(20,28,64,.16),transparent 60%),var(--bg)}
+.pic svg{width:78%;height:78%;filter:drop-shadow(0 5px 0 rgba(20,28,64,.18));transition:transform .3s cubic-bezier(.2,1.8,.5,1)}.tile:hover .pic svg{transform:rotate(-5deg) scale(1.1)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.nm{padding:7px 6px 6px;text-align:center;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.nm b{font-size:18px;font-weight:900;display:block}.nm span{font-size:12px;color:var(--muted)}
+.lv{position:absolute;left:12px;top:12px;background:rgba(20,28,64,.78);color:#FFD23F;font-size:12px;letter-spacing:1px;border-radius:999px;padding:2px 9px;font-style:normal;z-index:1}
+.tile.wide{grid-column:span 2}.tile.wide .pic{aspect-ratio:auto;flex:1;min-height:150px}.tile.wide .nm{flex:none}.tile.wide .nm b{font-size:22px}
+footer{margin-top:28px;color:#fff;font-size:12px;text-align:center;opacity:.85}
+@media (orientation:landscape) and (max-height:540px){
+  .rail{gap:1px;padding-right:8px}.tab{width:66px;font-size:10px;padding:2px;gap:4px}.tab .ic{width:36px;height:36px;border-width:3px}
+  .view{padding-left:16px}.top{margin-bottom:8px}.logo{font-size:27px}.snd{width:42px;height:42px;border-radius:14px}
+  .hero{height:clamp(170px,58vh,250px);border-width:5px;border-radius:26px}.grp{margin:16px 0 9px;font-size:20px}
+  .games{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:13px 11px}.tile{border-radius:20px;padding:5px}.pic{border-radius:15px}.nm b{font-size:14px}.nm span{font-size:10px}.lv{font-size:10px;left:9px;top:9px}.tile.wide .nm b{font-size:18px}.tile.wide .pic{min-height:100px}
+}
+@media (orientation:portrait) and (max-width:700px){
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .rail{order:2;flex-direction:row;justify-content:space-around;gap:0;padding:9px 4px max(9px,env(safe-area-inset-bottom,0px));background:rgba(20,28,64,.55)}
+  .tab{width:auto;flex:1;min-width:0;font-size:10px;padding:0;gap:6px;white-space:nowrap}.tab .ic{width:44px;height:44px;border-width:3px}
+  .view{padding:max(12px,env(safe-area-inset-top,0px)) 14px 24px}.hero{height:52vw;border-width:5px;border-radius:26px}.hero .t{top:42%}.logo{font-size:31px}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.nm b{font-size:15px}.nm span{font-size:11px}.tile{border-radius:22px}.pic{border-radius:17px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1><span class="dots"><i style="background:#E8342E"></i><i style="background:#FFD23F"></i><i style="background:#4FC3F7"></i></span>ぱぱっとあそび</h1>
-  <p class="lead">あそびたい えを タッチしてね</p>
-  <h2 class="grp">かんたん</h2>
-  <nav class="games" id="games"></nav>
-  <h2 class="grp">まなぶ</h2>
-  <nav class="games" id="games4"></nav>
-  <h2 class="grp">スポーツ</h2>
-  <nav class="games" id="games5"></nav>
-  <h2 class="grp">チャレンジ <small>★むずかしめ</small></h2>
-  <nav class="games" id="games2"></nav>
-  <h2 class="grp">ものがたり</h2>
-  <nav class="games" id="games3"></nav>
-  <footer>こうこく なし・かきん なし</footer>
+<div class="shell">
+  <nav class="rail" id="rail" role="tablist" aria-label="ジャンル"></nav>
+  <main class="view" id="view"><div class="in">
+    <div class="top"><h1 class="logo" id="logo" aria-label="ぱぱっとあそび"></h1><button class="snd" id="snd" aria-label="おんがく"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#141C40" stroke-width="3" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3.5" fill="#141C40"/><circle cx="17.5" cy="16" r="3.5" fill="#141C40"/><path class="x" d="M3 3l18 18" stroke="#F0412F" stroke-width="3.5" stroke-linecap="round"/></svg></button></div>
+    <div id="body"></div>
+    <footer>こうこく なし・かきん なし</footer>
+  </div></main>
 </div>
-<script src="shared/kids.js?v=20261128"></script>
+<script src="shared/kids.js?v=20261224"></script>
 <script src="games/debut/avatar.js?v=2"></script>
 <script>
 // ゲームを増やすときは、GAMES / LEARN / SPORT / CHALLENGE / STORY のどれかに1行足すだけ
 const GAMES=[
  {id:'oekaki',name:'おえかき',sub:'ぬりえ・スタンプ',bg:'#FFF1D6',art:`<ellipse cx="50" cy="52" rx="42" ry="34" fill="#F5C9A0"/><circle cx="62" cy="68" r="9" fill="#FFF1D6"/><circle cx="28" cy="44" r="8" fill="#E8342E"/><circle cx="44" cy="32" r="8" fill="#FFD23F"/><circle cx="64" cy="34" r="8" fill="#2E9E4F"/><circle cx="76" cy="50" r="8" fill="#2563C9"/><circle cx="30" cy="64" r="8" fill="#8E44AD"/><path d="M58 92l30-46 6 4-28 46z" fill="#F7931E" stroke="#1F2A44" stroke-width="2"/>`},
  {id:'bubbles',name:'しゃぼんだま',sub:'タッチで パチン',bg:'#DDF3FF',art:`<circle cx="36" cy="58" r="26" fill="#4FC3F7" opacity=".55" stroke="#2563C9" stroke-width="2.5"/><circle cx="70" cy="34" r="18" fill="#F78FB3" opacity=".6" stroke="#C2185B" stroke-width="2.5"/><circle cx="74" cy="76" r="12" fill="#FFD23F" opacity=".7" stroke="#E0A800" stroke-width="2.5"/><circle cx="27" cy="48" r="6" fill="#fff"/><circle cx="64" cy="28" r="4" fill="#fff"/>`},
- {id:'memory',name:'おなじの さがし',sub:'えがら 11しゅるい・ふたりでも',bg:'#FFE3EC',art:`<g transform="rotate(-10 34 52)"><rect x="12" y="22" width="44" height="60" rx="8" fill="#3B6FE0"/><circle cx="34" cy="52" r="12" fill="none" stroke="#fff" stroke-width="4"/></g><g transform="rotate(8 66 50)"><rect x="44" y="20" width="44" height="60" rx="8" fill="#fff" stroke="#F78FB3" stroke-width="4"/><g transform="translate(48 32) scale(.36)">${'<polygon points="50,7 61,37 93,38 68,58 77,90 50,71 23,90 32,58 7,38 39,37" fill="#FFD23F" stroke="#E0A800" stroke-width="4"/>'}</g></g>`},
+ {id:'memory',name:'おなじの さがし',sub:'えがら 11しゅるい',bg:'#FFE3EC',art:`<g transform="rotate(-10 34 52)"><rect x="12" y="22" width="44" height="60" rx="8" fill="#3B6FE0"/><circle cx="34" cy="52" r="12" fill="none" stroke="#fff" stroke-width="4"/></g><g transform="rotate(8 66 50)"><rect x="44" y="20" width="44" height="60" rx="8" fill="#fff" stroke="#F78FB3" stroke-width="4"/><g transform="translate(48 32) scale(.36)">${'<polygon points="50,7 61,37 93,38 68,58 77,90 50,71 23,90 32,58 7,38 39,37" fill="#FFD23F" stroke="#E0A800" stroke-width="4"/>'}</g></g>`},
  {id:'music',name:'もっきん',sub:'たたいて おとを だそう',bg:'#E7F6DA',art:`<rect x="10" y="22" width="11" height="58" rx="4" fill="#E8342E"/><rect x="24" y="26" width="11" height="50" rx="4" fill="#F7931E"/><rect x="38" y="30" width="11" height="42" rx="4" fill="#FFD23F"/><rect x="52" y="34" width="11" height="34" rx="4" fill="#8BC34A"/><rect x="66" y="38" width="11" height="26" rx="4" fill="#4FC3F7"/><rect x="80" y="42" width="11" height="18" rx="4" fill="#8E44AD"/><path d="M40 92l34-30" stroke="#8D5A3B" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="60" r="7" fill="#E8342E"/>`},
  {id:'shapes',name:'かたち パズル',sub:'おなじ かたちに いれよう',bg:'#EDE4FA',art:`<rect x="10" y="14" width="80" height="34" rx="8" fill="#fff" stroke="#9AA3B8" stroke-width="3" stroke-dasharray="6 5"/><circle cx="28" cy="31" r="10" fill="none" stroke="#9AA3B8" stroke-width="3"/><rect x="44" y="21" width="20" height="20" fill="none" stroke="#9AA3B8" stroke-width="3"/><polygon points="80,21 90,41 70,41" fill="none" stroke="#9AA3B8" stroke-width="3"/><circle cx="24" cy="74" r="13" fill="#E8342E"/><rect x="42" y="61" width="24" height="24" rx="3" fill="#2563C9"/><polygon points="82,60 95,86 69,86" fill="#FFD23F"/>`},
  {id:'mogura',name:'ひょっこり タッチ',sub:'でてきたら タッチ',bg:'#F3E6D8',art:`<ellipse cx="50" cy="82" rx="40" ry="12" fill="#8D5A3B"/><path d="M26 82V52a24 24 0 0148 0v30z" fill="#B07A52"/><circle cx="41" cy="50" r="5" fill="#1F2A44"/><circle cx="59" cy="50" r="5" fill="#1F2A44"/><ellipse cx="50" cy="62" rx="10" ry="7" fill="#F5C9A0"/><circle cx="50" cy="59" r="4" fill="#F78FB3"/><ellipse cx="50" cy="84" rx="30" ry="7" fill="#5E3B22"/>`},
@@ -69,7 +89,7 @@ const GAMES=[
  {id:'pet',name:'もちもち ペット',sub:'おせわして そだてよう',bg:'#FFF0DA',art:`<ellipse cx="50" cy="94" rx="30" ry="4" fill="rgba(0,0,0,.12)"/><path d="M16 80C13 50 27 28 50 28S87 50 84 80C83 93 70 95 50 95S17 93 16 80z" fill="#FFB3C6"/><path d="M33 52q6-7 12 0M55 52q6-7 12 0" stroke="#3A2A35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 62q6 7 12 0z" fill="#C2455A"/><ellipse cx="30" cy="62" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/><ellipse cx="70" cy="62" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/>`},
  {id:'slide',name:'スライド パズル',sub:'えを もとに もどそう',bg:'#FFF0D9',art:`<rect x="10" y="10" width="80" height="80" rx="8" fill="#8D5A3B"/><g fill="#7CCBF5"><rect x="14" y="14" width="23" height="23" rx="3"/><rect x="39" y="14" width="23" height="23" rx="3"/><rect x="64" y="14" width="22" height="23" rx="3" fill="#FFD23F"/><rect x="14" y="39" width="23" height="23" rx="3" fill="#F06292"/><rect x="64" y="39" width="22" height="23" rx="3"/><rect x="14" y="64" width="23" height="22" rx="3" fill="#7CCB5A"/><rect x="39" y="64" width="23" height="22" rx="3" fill="#7CCB5A"/><rect x="64" y="64" width="22" height="22" rx="3" fill="#7CCB5A"/></g>`},
  {id:'manekko',name:'まねっこ ことり',sub:'なく じゅんばんを おぼえよう',bg:'#DDF0FF',art:`<ellipse cx="50" cy="58" rx="30" ry="27" fill="#E8342E"/><ellipse cx="54" cy="66" rx="17" ry="14" fill="#FFB3AE"/><circle cx="62" cy="46" r="5" fill="#1F2A44"/><path d="M76 50 L90 54 L76 58Z" fill="#FFB020"/><path d="M22 62 Q12 42 30 36 Q24 54 34 64Z" fill="#E8342E"/><path d="M12 20 q4 -6 8 0 q4 6 8 0" stroke="#2563C9" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70 16 q4 -6 8 0" stroke="#2E9E4F" stroke-width="4" fill="none" stroke-linecap="round"/>`},
- {id:'men',name:'めんめん クッキング',sub:'じぶんだけの めんを つくろう',bg:'#FFEBD2',art:`<circle cx="50" cy="54" r="40" fill="#C8342A"/><circle cx="50" cy="54" r="33" fill="#8B5A2B"/><path d="M24 50 q6 -6 12 0 t12 0 t12 0 t12 0 M24 58 q6 -6 12 0 t12 0 t12 0 t12 0" stroke="#F2CF63" stroke-width="3" fill="none"/><rect x="58" y="30" width="12" height="18" fill="#1E3325"/><ellipse cx="40" cy="68" rx="9" ry="10" fill="#fff"/><circle cx="40" cy="68" r="5" fill="#F5A623"/><circle cx="62" cy="68" r="7" fill="#fff"/><path d="M59 68 a3 3 0 1 1 3 3" stroke="#F06292" stroke-width="2" fill="none"/><path d="M30 14 l14 36 M38 12 l12 36" stroke="#C99A5B" stroke-width="3" stroke-linecap="round"/>`},
+ {id:'men',neu:1,name:'めんめん クッキング',sub:'じぶんだけの めんを つくろう',bg:'#FFEBD2',art:`<circle cx="50" cy="54" r="40" fill="#C8342A"/><circle cx="50" cy="54" r="33" fill="#8B5A2B"/><path d="M24 50 q6 -6 12 0 t12 0 t12 0 t12 0 M24 58 q6 -6 12 0 t12 0 t12 0 t12 0" stroke="#F2CF63" stroke-width="3" fill="none"/><rect x="58" y="30" width="12" height="18" fill="#1E3325"/><ellipse cx="40" cy="68" rx="9" ry="10" fill="#fff"/><circle cx="40" cy="68" r="5" fill="#F5A623"/><circle cx="62" cy="68" r="7" fill="#fff"/><path d="M59 68 a3 3 0 1 1 3 3" stroke="#F06292" stroke-width="2" fill="none"/><path d="M30 14 l14 36 M38 12 l12 36" stroke="#C99A5B" stroke-width="3" stroke-linecap="round"/>`},
 ];
 const LEARN=[
  {id:'kazu',name:'いくつ かな',sub:'かぞえて えらぼう',bg:'#FFF6C7',art:`<text x="8" y="46" font-size="38" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" fill="#E8342E">1</text><text x="36" y="46" font-size="38" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" fill="#2563C9">2</text><text x="64" y="46" font-size="38" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" fill="#2E9E4F">3</text><g transform="translate(8 54) scale(.36)">${'<path d="M50 30C38 20 14 24 14 52c0 22 16 40 28 40 4 0 6-2 8-2s4 2 8 2c12 0 28-18 28-40 0-28-24-32-36-22z" fill="#E8342E"/>'}</g><g transform="translate(36 54) scale(.36)"><path d="M50 30C38 20 14 24 14 52c0 22 16 40 28 40 4 0 6-2 8-2s4 2 8 2c12 0 28-18 28-40 0-28-24-32-36-22z" fill="#E8342E"/></g><g transform="translate(64 54) scale(.36)"><path d="M50 30C38 20 14 24 14 52c0 22 16 40 28 40 4 0 6-2 8-2s4 2 8 2c12 0 28-18 28-40 0-28-24-32-36-22z" fill="#E8342E"/></g>`},
@@ -82,7 +102,8 @@ const LEARN=[
  {id:'nazori',name:'ひらがな なぞり',sub:'ゆびで もじを かこう',bg:'#F1EAFF',art:`<rect x="14" y="14" width="72" height="72" rx="14" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-size="58" font-weight="800" fill="#DCD3F2" font-family="sans-serif">あ</text><path d="M30 34 h36 M50 24 v44 q-2 8 -12 4" stroke="#8E44AD" stroke-width="6" fill="none" stroke-linecap="round"/>`},
 ];
 const SPORT=[
- {id:'race',name:'びゅんびゅんレース',sub:'カートで 3しゅう',lv:3,bg:'#BDEBFF',art:`<rect x="0" y="50" width="100" height="50" fill="#86DB5C"/><polygon points="40,50 60,50 96,100 4,100" fill="#8E93A3"/><polygon points="48,50 52,50 54,100 46,100" fill="#fff" opacity=".8"/><circle cx="20" cy="40" r="9" fill="#2E9E4F"/><circle cx="82" cy="38" r="11" fill="#2E9E4F"/><rect x="30" y="74" width="40" height="18" rx="6" fill="#FF8A1E"/><rect x="24" y="80" width="10" height="16" rx="3" fill="#1F2A44"/><rect x="66" y="80" width="10" height="16" rx="3" fill="#1F2A44"/><circle cx="50" cy="70" r="8" fill="#fff"/><path d="M42 70a8 8 0 0116 0z" fill="#FF8A1E"/>`},
+ {id:'kart',name:'もこもこ グランプリ',sub:'3Dカートで 8だいの しょうぶ',lv:3,bg:'#8fd0ff',img:'shared/img/kart.jpg',neu:1,wide:1},
+ {id:'race',name:'びゅんびゅんレース',sub:'カートで 3しゅう',lv:2,bg:'#BDEBFF',art:`<rect x="0" y="50" width="100" height="50" fill="#86DB5C"/><polygon points="40,50 60,50 96,100 4,100" fill="#8E93A3"/><polygon points="48,50 52,50 54,100 46,100" fill="#fff" opacity=".8"/><circle cx="20" cy="40" r="9" fill="#2E9E4F"/><circle cx="82" cy="38" r="11" fill="#2E9E4F"/><rect x="30" y="74" width="40" height="18" rx="6" fill="#FF8A1E"/><rect x="24" y="80" width="10" height="16" rx="3" fill="#1F2A44"/><rect x="66" y="80" width="10" height="16" rx="3" fill="#1F2A44"/><circle cx="50" cy="70" r="8" fill="#fff"/><path d="M42 70a8 8 0 0116 0z" fill="#FF8A1E"/>`},
  {id:'hockey',name:'ふたりホッケー',sub:'１だいで たいせん',lv:1,bg:'#CDEBFA',art:`<rect x="22" y="4" width="56" height="92" rx="10" fill="#fff" stroke="#8CCBEA" stroke-width="4"/><path d="M22 50H78" stroke="#8CCBEA" stroke-width="3"/><circle cx="42" cy="24" r="12" fill="#2563C9"/><circle cx="58" cy="78" r="12" fill="#E8342E"/><circle cx="54" cy="50" r="7" fill="#FFC83D"/>`},
  {id:'golf',name:'ころころ ゴルフ',sub:'ひっぱって はなす ９コース',lv:2,bg:'#CFF0D2',art:`<ellipse cx="50" cy="78" rx="44" ry="16" fill="#5DBB63"/><ellipse cx="66" cy="76" rx="9" ry="4" fill="#2F4F3A"/><rect x="64.5" y="20" width="3" height="56" fill="#fff"/><path d="M67 20L92 30L67 40z" fill="#E8342E"/><circle cx="28" cy="74" r="9" fill="#fff" stroke="#9AA3B8" stroke-width="1.5"/>`},
  {id:'pk',name:'PK たいけつ',sub:'けって まもって しょうぶ',lv:2,bg:'#CBEBC8',art:`<rect x="12" y="20" width="76" height="44" fill="none" stroke="#fff" stroke-width="6"/><path d="M28 20V64M44 20V64M60 20V64M76 20V64M12 35H88M12 50H88" stroke="#fff" stroke-width="1.5" opacity=".8"/><circle cx="50" cy="80" r="15" fill="#fff" stroke="#37474F" stroke-width="2"/><polygon points="50,72 57,78 54,86 46,86 43,78" fill="#37474F"/>`},
@@ -101,17 +122,33 @@ const CHALLENGE=[
  {id:'kuzushi',name:'おかし くずし',sub:'ボールで おかしを くずそう',lv:2,bg:'#2B1E4A',art:`<rect x="8" y="12" width="24" height="12" rx="4" fill="#F58CA8"/><rect x="38" y="12" width="24" height="12" rx="4" fill="#FFD23F"/><rect x="68" y="12" width="24" height="12" rx="4" fill="#8DB562"/><rect x="8" y="28" width="24" height="12" rx="4" fill="#4FC3F7"/><rect x="68" y="28" width="24" height="12" rx="4" fill="#B39DDB"/><circle cx="54" cy="58" r="6" fill="#FFD23F"/><ellipse cx="48" cy="84" rx="20" ry="6" fill="#fff"/>`},
 ];
 const STORY=[{id:'houkago',name:'ほうかごデイズ',sub:'友だちと 文化祭をつくる',bg:'#DFF3EC',art:`<g transform="translate(2 10) scale(.29)">${Avatar.svg({h:1,hc:2,d:5,dc:0,nomic:1},'joy').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g><g transform="translate(40 10) scale(.29)">${Avatar.svg({h:0,hc:1,d:5,dc:0,nomic:1},'joy').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`}];
-function render(list,box){list.forEach(g=>{
-  const a=document.createElement('a');a.className='tile';a.href=`games/${g.id}.html`;a.setAttribute('aria-label',g.name);
-  a.innerHTML=`<div class="pic" style="background:${g.bg}">${g.img?`<img src="${g.img}" alt="">`:`<svg viewBox="0 0 100 100" aria-hidden="true">${g.art}</svg>`}</div><b>${g.name}</b>${g.lv?`<em class="lv" style="font-style:normal">${'★'.repeat(g.lv)}</em>`:''}<span>${g.sub}</span>`;
-  a.addEventListener('click',e=>{e.preventDefault();Kids.blip(700);Kids.say(g.name);setTimeout(()=>location.href=a.href,380);});
-  box.appendChild(a);
-});}
-render(GAMES,document.getElementById('games'));
-render(CHALLENGE,document.getElementById('games2'));
-render(LEARN,document.getElementById('games4'));
-render(SPORT,document.getElementById('games5'));
-render(STORY,document.getElementById('games3'));
+const TABS=[
+ {k:'home',n:'ホーム',a:'#5DB4FF',b:'#2F7BF6',ic:'<path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z" fill="#fff"/>'},
+ {k:'easy',n:'かんたん',g:GAMES,a:'#7FDBFF',b:'#1E8FF0',ic:'<circle cx="12" cy="12" r="9.5" fill="#fff"/><circle cx="8.7" cy="10.5" r="1.5" fill="#1E8FF0"/><circle cx="15.3" cy="10.5" r="1.5" fill="#1E8FF0"/><path d="M8 14.500q4 4 8 0" stroke="#1E8FF0" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ {k:'learn',n:'まなぶ',g:LEARN,a:'#7BE39A',b:'#12A46B',ic:'<path d="M12 6Q8 3 2 4.500V19q6-1.5 10 1.5 4-3 10-1.500V4.500Q16 3 12 6z" fill="#fff"/><path d="M12 6v14" stroke="#12A46B" stroke-width="1.8"/>'},
+ {k:'sport',n:'スポーツ',g:SPORT,a:'#FFB84D',b:'#F2601F',ic:'<path d="M4 3v19" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 3h16l-4 5.5 4 5.500H5z" fill="#fff"/>'},
+ {k:'challenge',n:'チャレンジ',g:CHALLENGE,a:'#B493FF',b:'#6A3DE8',ic:'<path d="M12 1.500l3.2 6.8 7.3.9-5.4 5 1.4 7.300L12 17.900l-6.5 3.6 1.4-7.3-5.4-5 7.3-.9z" fill="#fff"/>'},
+ {k:'story',n:'おはなし',g:STORY,a:'#FFA3BE',b:'#E8437F',ic:'<path d="M12 21.500C2 15 .5 7 6 4.500c3-1.3 5.3.3 6 2.3.7-2 3-3.6 6-2.300C23.5 7 22 15 12 21.500z" fill="#fff"/>'}
+];
+const $=i=>document.getElementById(i),ALL=TABS.flatMap(t=>t.g||[]),by=id=>ALL.find(g=>g.id===id);
+const mem=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
+function open(g){Kids.blip(700);Kids.say(g.name);const r=(mem('papatto-recent')||[]).filter(x=>x!==g.id);r.unshift(g.id);mem('papatto-recent',r.slice(0,8));setTimeout(()=>Kids.go(`games/${g.id}.html`),160);}
+function tile(g,i,wide){const a=document.createElement('a');a.className='tile'+(wide&&g.wide?' wide':'');a.href=`games/${g.id}.html`;a.style.setProperty('--i',i);a.setAttribute('aria-label',g.name);
+  a.innerHTML=`<div class="pic" style="--bg:${g.bg}">${g.img?`<img src="${g.img}" alt="">`:`<svg viewBox="0 0 100 100" aria-hidden="true">${g.art}</svg>`}</div>${g.lv?`<em class="lv">${'★'.repeat(g.lv)}</em>`:''}${g.neu?'<i class="rib" style="font-style:normal">あたらしい</i>':''}<div class="nm"><b>${g.name}</b><span>${g.sub}</span></div>`;
+  a.onclick=e=>{e.preventDefault();open(g);};return a;}
+function shelf(title,list,wide){if(title){const h=document.createElement('h2');h.className='grp';h.textContent=title;$('body').appendChild(h);}const n=document.createElement('nav');n.className='games';list.forEach((g,i)=>n.appendChild(tile(g,i,wide)));$('body').appendChild(n);}
+let cur=null;function show(k){cur=k;try{sessionStorage.setItem('papatto-tab',k);}catch(e){}const t=TABS.find(x=>x.k===k);document.body.dataset.th=k==='home'?'':k;[...$('rail').children].forEach((b,i)=>b.setAttribute('aria-selected',TABS[i].k===k));$('body').innerHTML='';$('view').scrollTop=0;
+  if(k!=='home'){const h=document.createElement('h2');h.className='grp';h.style.marginTop='4px';h.textContent=t.n;$('body').appendChild(h);shelf('',t.g,true);return;}
+  const g=by('kart'),a=document.createElement('a');a.className='hero';a.href='games/kart.html';a.setAttribute('aria-label',g.name);a.innerHTML=`<img src="${g.img}" alt=""><i class="rib" style="font-style:normal">あたらしい</i><div class="t"><span>もこもこ</span><b>グランプリ</b></div><span class="big go">あそぶ</span>`;a.onclick=e=>{e.preventDefault();open(g);};$('body').appendChild(a);
+  const rec=(mem('papatto-recent')||[]).map(by).filter(Boolean).slice(0,4);if(rec.length)shelf('さっき あそんだ',rec);
+  // きょうの おすすめ：日付で かわる
+  const d=new Date();let s=d.getFullYear()*372+d.getMonth()*31+d.getDate();const pool=ALL.filter(x=>x.id!=='kart'&&!rec.includes(x)),pick=[];while(pick.length<8){s=(s*16807+11)%2147483647;const x=pool.splice(s%pool.length,1)[0];pick.push(x);}shelf('きょうの おすすめ',pick);}
+TABS.forEach(t=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.style.setProperty('--a',t.a);b.style.setProperty('--b',t.b);b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ic}</svg></span>${t.n}`;b.onclick=()=>{if(cur===t.k)return;Kids.tone(520+TABS.indexOf(t)*70,.09,'triangle',.09,0,1.3);show(t.k);};$('rail').appendChild(b);});
+$('logo').innerHTML=[...'ぱぱっとあそび'].map((c,i)=>`<i style="--i:${i};color:${['#FF6B5E','#FFCF33','#7BE36B','#6FD3FF','#FFFFFF','#FFA3C4','#FFB02E'][i]}">${c}</i>`).join('');
+const sp=()=>$('snd').setAttribute('aria-pressed',Kids.bgm());$('snd').onclick=()=>{Kids.bgm(!Kids.bgm());sp();};sp();
+// やじるしキーでも えらべる（テレビや パソコン用）
+addEventListener('keydown',e=>{const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!d||document.querySelector('.gate'))return;e.preventDefault();const l=[...document.querySelectorAll('.tab,.hero,.tile,.snd')],a=document.activeElement;if(!l.includes(a)){(document.querySelector('.hero,.tile')).focus();return;}const r=a.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;let b=null,bs=1e9;l.forEach(o=>{if(o===a)return;const q=o.getBoundingClientRect(),dx=q.x+q.width/2-x,dy=q.y+q.height/2-y,m=dx*d[0]+dy*d[1],s=Math.abs(dx*d[1])+Math.abs(dy*d[0]);if(m<8)return;const c=m+s*2.2;if(c<bs){bs=c;b=o;}});if(b){b.focus();b.scrollIntoView({block:'nearest',behavior:'smooth'});Kids.blip(640);}});
+let st='home';try{st=sessionStorage.getItem('papatto-tab')||'home';}catch(e){}show(TABS.some(t=>t.k===st)?st:'home');
 </script>
 </body>
 </html>

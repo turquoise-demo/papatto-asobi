@@ -11,6 +11,11 @@
   addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},o);
 })();
 window.Kids=(()=>{
+  // ジャンルごとの色（body[data-th]）。ゲームを増やしたら ここにも id を足す
+  const TH={easy:'oekaki bubbles memory music shapes mogura maze machigai fish hatake catch pet slide manekko men',learn:'kazu kotoba keisan dot tokei kage kaimono nazori',sport:'kart race hockey golf pk bowling hayaoshi basket',challenge:'tsumitsumi osoroi debut pyon penguin crepe robo kuzushi',story:'houkago'};
+  const PAGE=(location.pathname.match(/games\/([\w-]+)\.html/)||[])[1]||'';
+  const onBody=f=>document.body?f():addEventListener('DOMContentLoaded',f);
+  onBody(()=>{if(PAGE)for(const k in TH)if(TH[k].split(' ').includes(PAGE))document.body.dataset.th=k;});
   let ac=null;
   function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){ac=null;}return ac;}
   // ひとつの音
@@ -68,7 +73,7 @@ window.Kids=(()=>{
     try{ok=ok||sessionStorage.getItem(KEY)===HASH;}catch(e){}
     if(ok)return;
     const st=document.createElement('style');
-    st.textContent='.gate{position:fixed;inset:0;z-index:100;background:var(--frame,#3B6FE0);display:flex;align-items:center;justify-content:center;padding:16px}.gate form{background:#fff;border-radius:24px;padding:26px 22px;width:min(100%,360px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 6px 0 #2A55B8}.gate h2{margin:0;font-size:24px}.gate p{margin:0;color:#6B7590;font-weight:500;font-size:14px}.gate input{font:inherit;font-size:22px;text-align:center;padding:12px;border:3px solid #EEF3FF;border-radius:14px;outline:none}.gate input:focus{border-color:#FFC83D}.gate .err{color:#E8342E;font-weight:800;min-height:1.2em}';
+    st.textContent='.gate{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#5DB4FF,#2F7BF6 62%);display:flex;align-items:center;justify-content:center;padding:16px}.gate form{background:#fff;border-radius:24px;padding:26px 22px;width:min(100%,360px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 8px 0 #143C9C}.gate h2{margin:0;font-size:24px}.gate p{margin:0;color:#6B7590;font-weight:500;font-size:14px}.gate input{font:inherit;font-size:22px;text-align:center;padding:12px;border:3px solid #EEF3FF;border-radius:14px;outline:none}.gate input:focus{border-color:#FFC83D}.gate .err{color:#E8342E;font-weight:800;min-height:1.2em}';
     document.head.appendChild(st);
     const g=document.createElement('div');g.className='gate';
     g.innerHTML='<form autocomplete="off"><h2>あいことば</h2><p>おうちの ひとに いれてもらってね</p><input id="gatePw" type="text" inputmode="text" autocapitalize="off" aria-label="あいことば"><div class="err" id="gateErr"></div><button class="big" type="submit">はいる</button></form>';
@@ -87,5 +92,28 @@ window.Kids=(()=>{
     ['pointerup','pointercancel','lostpointercapture'].forEach(n=>btn.addEventListener(n,stop));
     btn.addEventListener('contextmenu',e=>e.preventDefault());
   }
-  return{hold,tone,blip,pop,yay,oops,say,confetti,shuffle,shake,icon,homeIcon,ICONS:Object.keys(I).filter(k=>k!=='house')};
+  // BGM（この サイトのために 組んだ みじかい曲）。ホームの ♪ボタンで 入/切
+  const F=n=>440*Math.pow(2,(n-69)/12),SONG={
+    home:[112,[[60,64,67],[65,69,72],[62,65,69],[67,71,74]],[79,0,76,79,84,0,79,0,81,0,77,81,84,0,81,0,77,0,74,77,81,0,77,0,83,0,79,83,86,0,0,0]],
+    easy:[104,[[65,69,72],[70,74,77],[67,70,74],[60,64,67]],[81,0,77,0,72,0,77,0,82,0,77,0,74,0,0,0,79,0,74,0,82,0,79,0,76,0,79,0,72,0,0,0]],
+    learn:[96,[[67,71,74],[64,67,71],[60,64,67],[62,66,69]],[83,0,0,79,74,0,79,0,83,0,0,79,76,0,0,0,84,0,0,79,76,0,79,0,81,0,78,0,74,0,0,0]],
+    sport:[132,[[62,66,69],[62,66,69],[67,71,74],[69,73,76]],[78,78,0,81,0,78,74,0,78,78,0,81,0,86,0,0,83,83,0,86,0,83,79,0,81,0,85,0,88,0,85,0]],
+    challenge:[126,[[57,60,64],[65,69,72],[60,64,67],[67,71,74]],[76,0,72,76,81,0,79,76,77,0,72,77,81,0,0,0,79,0,76,79,84,0,83,79,83,0,79,83,86,0,83,0]]};
+  let bg=null,bgOn=true;try{bgOn=localStorage.getItem('papatto-bgm')!=='0';}catch(e){}
+  const NOBGM='music manekko debut houkago kart'.split(' ');
+  function bgmStart(){if(bg||!bgOn||NOBGM.includes(PAGE))return;const a=audio();if(!a)return;const s=SONG[PAGE?(document.body.dataset.th||'easy'):'home']||SONG.easy,d=30/s[0],out=a.createGain();out.gain.value=.5;out.connect(a.destination);
+    const n=(f,t,l,ty,v)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(out);o.start(t);o.stop(t+l+.02);};
+    let k=0,t=a.currentTime+.1;const id=setInterval(()=>{if(document.hidden||a.state!=='running'){t=a.currentTime+.1;return;}if(t<a.currentTime-.2)t=a.currentTime+.05;while(t<a.currentTime+.25){const b=k%8,c=s[1][(k>>3)%4],m=s[2][k%32],rest=(k>>5)%3===2;if(m&&!rest)n(F(m),t,d*1.8,'triangle',.05);if(b===0||b===3||b===6)n(F(c[0]-12),t,d*1.6,'triangle',.085);if(b%2)n(F(c[(k>>1)%3]),t,d*1.2,'sine',.04);if(rest)n(F(c[k%3]+12),t,d*1.4,'sine',.03);k++;t+=d;}},90);bg={stop(){clearInterval(id);out.gain.setTargetAtTime(0,a.currentTime,.05);setTimeout(()=>out.disconnect(),400);bg=null;}};}
+  function bgm(v){if(v===undefined)return bgOn;bgOn=v;try{localStorage.setItem('papatto-bgm',v?'1':'0');}catch(e){}v?bgmStart():bg&&bg.stop();return v;}
+  ['pointerup','keydown'].forEach(e=>addEventListener(e,()=>bgmStart(),{passive:true}));
+  // 画面の切りかえ
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  onBody(()=>{const c=document.createElement('div');c.id='cut';document.body.appendChild(c);if(!calm&&PAGE!=='kart'){c.className='open';setTimeout(()=>c.className='',600);}});
+  addEventListener('pageshow',e=>{if(e.persisted){const c=document.getElementById('cut');if(c)c.className='';}});
+  function go(url){const c=document.getElementById('cut');if(!c||calm){location.href=url;return;}c.className='';void c.offsetWidth;c.className='in';setTimeout(()=>location.href=url,300);}
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.home,a.k-home');if(a&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey){e.preventDefault();blip(520);go(a.href);}});
+  // ボタンを おしたら きらきら／点数が ふえたら ぽんっ
+  document.addEventListener('pointerdown',e=>{if(calm||!e.target.closest||!e.target.closest('.big,.choice,.hbtn,.home,.tile,.tab'))return;const d=document.createElement('div');d.className='tapfx';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';for(let i=0;i<7;i++){const p=document.createElement('i');p.style.setProperty('--a',i*51.4+'deg');d.appendChild(p);}document.body.appendChild(d);setTimeout(()=>d.remove(),450);},{passive:true});
+  onBody(()=>{const mo=new MutationObserver(l=>{const s=new Set();l.forEach(m=>{const n=m.target.nodeType===3?m.target.parentElement:m.target;const b=n&&n.closest('.score b');if(b)s.add(b);});s.forEach(b=>{if(b.dataset.v===b.textContent)return;b.dataset.v=b.textContent;if(/[.:]/.test(b.textContent))return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');});});document.querySelectorAll('.topbar').forEach(t=>mo.observe(t,{subtree:true,childList:true,characterData:true}));});
+  return{bgm,go,hold,tone,blip,pop,yay,oops,say,confetti,shuffle,shake,icon,homeIcon,ICONS:Object.keys(I).filter(k=>k!=='house')};
 })();
