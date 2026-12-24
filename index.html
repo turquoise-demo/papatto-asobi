@@ -7,7 +7,7 @@
 <meta name="description" content="こどもが ひとりで えらべる、こうこく なしの あそびば。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
-<link rel="stylesheet" href="shared/kids.css?v=20261224">
+<link rel="stylesheet" href="shared/kids.css?v=20261225">
 <style>
 /* ホーム：左（たて持ちは下）に ジャンルの ボタン、右に 看板と ゲームの一覧 */
 body{transition:none}
@@ -70,7 +70,7 @@ footer{margin-top:28px;color:#fff;font-size:12px;text-align:center;opacity:.85}
     <footer>こうこく なし・かきん なし</footer>
   </div></main>
 </div>
-<script src="shared/kids.js?v=20261224"></script>
+<script src="shared/kids.js?v=20261225"></script>
 <script>
 // ゲームを増やすときは、GAMES / LEARN / SPORT / CHALLENGE / STORY のどれかに1行足すだけ
 const GAMES=[
@@ -88,7 +88,10 @@ const GAMES=[
  {id:'pet',name:'もちもち ペット',sub:'おせわして そだてよう',bg:'#FFF0DA',img:'shared/img/g/pet.jpg'},
  {id:'slide',name:'スライド パズル',sub:'えを もとに もどそう',bg:'#FFF0D9',img:'shared/img/g/slide.jpg'},
  {id:'manekko',name:'まねっこ ことり',sub:'なく じゅんばんを おぼえよう',bg:'#DDF0FF',img:'shared/img/g/manekko.jpg'},
- {id:'men',neu:1,name:'めんめん クッキング',sub:'じぶんだけの めんを つくろう',bg:'#FFEBD2',img:'shared/img/g/men.jpg'},
+ {id:'men',name:'めんめん クッキング',sub:'じぶんだけの めんを つくろう',bg:'#FFEBD2',img:'shared/img/g/men.jpg'},
+ {id:'densha',neu:1,name:'でんしゃ うんてんし',sub:'えきに ぴったり とめよう',bg:'#DDF3FF',img:'shared/img/g/densha.jpg'},
+ {id:'machi',neu:1,name:'ちいさな まち',sub:'すきな まちを つくろう',bg:'#E1F5CF',img:'shared/img/g/machi.jpg'},
+ {id:'salon',neu:1,name:'もふもふ サロン',sub:'あらって おしゃれに しよう',bg:'#FFE1EF',img:'shared/img/g/salon.jpg'},
 ];
 const LEARN=[
  {id:'kazu',name:'いくつ かな',sub:'かぞえて えらぼう',bg:'#FFF6C7',img:'shared/img/g/kazu.jpg'},
@@ -99,9 +102,10 @@ const LEARN=[
  {id:'kage',name:'かげ あて',sub:'この かげ だあれ？',bg:'#FFF0D2',img:'shared/img/g/kage.jpg'},
  {id:'kaimono',name:'おかいもの ごっこ',sub:'おかねを ぴったり はらおう',bg:'#E3F3FF',img:'shared/img/g/kaimono.jpg'},
  {id:'nazori',name:'ひらがな なぞり',sub:'ゆびで もじを かこう',bg:'#F1EAFF',img:'shared/img/g/nazori.jpg'},
+ {id:'eigo',neu:1,name:'えいご タッチ',sub:'きいて さがそう ６２の ことば',bg:'#E0F6D8',img:'shared/img/g/eigo.jpg'},
 ];
 const SPORT=[
- {id:'kart',name:'もこもこ グランプリ',sub:'カートで 8だいの しょうぶ',lv:3,bg:'#8fd0ff',img:'shared/img/kart.jpg',neu:1,wide:1},
+ {id:'kart',name:'もこもこ グランプリ',sub:'カートで 8だいの しょうぶ',lv:3,bg:'#8fd0ff',img:'shared/img/kart.jpg',wide:1},
  {id:'race',name:'びゅんびゅんレース',sub:'おもちゃの コースで 3しゅう',lv:2,bg:'#BDEBFF',img:'shared/img/g/race.jpg'},
  {id:'hockey',name:'ふたりホッケー',sub:'パックを うって しょうぶ',lv:1,bg:'#CDEBFA',img:'shared/img/g/hockey.jpg'},
  {id:'golf',name:'ころころ ゴルフ',sub:'９コースを まわろう',lv:2,bg:'#CFF0D2',img:'shared/img/g/golf.jpg'},
@@ -109,6 +113,7 @@ const SPORT=[
  {id:'bowling',name:'ころがせ ボウリング',sub:'ストライクを ねらおう',lv:2,bg:'#E9DCF7',img:'shared/img/g/bowling.jpg'},
  {id:'hayaoshi',name:'はやおし たいけつ',sub:'さきに おした ほうが かち',lv:1,bg:'#E3DCF7',img:'shared/img/g/hayaoshi.jpg'},
  {id:'basket',name:'ふわっと シュート',sub:'はらって シュート',lv:1,bg:'#F7E7CF',img:'shared/img/g/basket.jpg'},
+ {id:'ski',neu:1,name:'ゆきやま スキー',sub:'はたを くぐって ジャンプ',lv:2,bg:'#DFF0FF',img:'shared/img/g/ski.jpg'},
 ];
 const CHALLENGE=[
  {id:'tsumitsumi',name:'つみつみケーキ',sub:'じゅんばんに かさねる',lv:2,bg:'#FFE9EF',img:'shared/img/g/tsumitsumi.jpg'},
@@ -119,6 +124,11 @@ const CHALLENGE=[
  {id:'crepe',name:'クレープやさん',sub:'ちゅうもんを つくろう',lv:2,bg:'#FFF0D9',img:'shared/img/g/crepe.jpg'},
  {id:'robo',name:'ロボバトル',sub:'ひっさつわざで たたかおう',lv:3,bg:'#3A2F78',img:'shared/img/g/robo.jpg'},
  {id:'kuzushi',name:'おかし くずし',sub:'ボールで おかしを くずそう',lv:2,bg:'#2B1E4A',img:'shared/img/g/kuzushi.jpg'},
+ {id:'coaster',neu:1,name:'つくって コースター',sub:'じぶんで つくって のれる',lv:2,bg:'#D8F0FF',img:'shared/img/g/coaster.jpg'},
+ {id:'crane',neu:1,name:'ぷらぷら クレーン',sub:'ぬいぐるみを あつめよう',lv:1,bg:'#FFE0F0',img:'shared/img/g/crane.jpg'},
+ {id:'domino',neu:1,name:'ぱたぱた ドミノ',sub:'かいた せんに ならぶ',lv:2,bg:'#FFEBD0',img:'shared/img/g/domino.jpg'},
+ {id:'tama',neu:1,name:'かたむけ たまころ',sub:'いたを かたむけて ゴールへ',lv:2,bg:'#E6DEFF',img:'shared/img/g/tama.jpg'},
+ {id:'reversi',neu:1,name:'くるくる リバーシ',sub:'はさんで ひっくりかえそう',lv:2,bg:'#E1F5D8',img:'shared/img/g/reversi.jpg'},
 ];
 const STORY=[{id:'houkago',name:'ほうかごデイズ',sub:'友だちと 文化祭をつくる',bg:'#DFF3EC',img:'shared/img/g/houkago.jpg'}];
 const TABS=[
@@ -138,10 +148,11 @@ function tile(g,i,wide){const a=document.createElement('a');a.className='tile'+(
 function shelf(title,list,wide){if(title){const h=document.createElement('h2');h.className='grp';h.textContent=title;$('body').appendChild(h);}const n=document.createElement('nav');n.className='games';list.forEach((g,i)=>n.appendChild(tile(g,i,wide)));$('body').appendChild(n);}
 let cur=null;function show(k){cur=k;try{sessionStorage.setItem('papatto-tab',k);}catch(e){}const t=TABS.find(x=>x.k===k);document.body.dataset.th=k==='home'?'':k;[...$('rail').children].forEach((b,i)=>b.setAttribute('aria-selected',TABS[i].k===k));$('body').innerHTML='';$('view').scrollTop=0;
   if(k!=='home'){const h=document.createElement('h2');h.className='grp';h.style.marginTop='4px';h.textContent=t.n;$('body').appendChild(h);shelf('',t.g,true);return;}
-  const g=by('kart'),a=document.createElement('a');a.className='hero';a.href='games/kart.html';a.setAttribute('aria-label',g.name);a.innerHTML=`<img src="${g.img}" alt=""><i class="rib" style="font-style:normal">あたらしい</i><div class="t"><span>もこもこ</span><b>グランプリ</b></div><span class="big go">あそぶ</span>`;a.onclick=e=>{e.preventDefault();open(g);};$('body').appendChild(a);
+  const g=by('kart'),a=document.createElement('a');a.className='hero';a.href='games/kart.html';a.setAttribute('aria-label',g.name);a.innerHTML=`<img src="${g.img}" alt=""><div class="t"><span>もこもこ</span><b>グランプリ</b></div><span class="big go">あそぶ</span>`;a.onclick=e=>{e.preventDefault();open(g);};$('body').appendChild(a);
   const rec=(mem('papatto-recent')||[]).map(by).filter(Boolean).slice(0,4);if(rec.length)shelf('さっき あそんだ',rec);
+  shelf('あたらしい ゲーム',ALL.filter(x=>x.neu));
   // きょうの おすすめ：日付で かわる
-  const d=new Date();let s=d.getFullYear()*372+d.getMonth()*31+d.getDate();const pool=ALL.filter(x=>x.id!=='kart'&&!rec.includes(x)),pick=[];while(pick.length<8){s=(s*16807+11)%2147483647;const x=pool.splice(s%pool.length,1)[0];pick.push(x);}shelf('きょうの おすすめ',pick);}
+  const d=new Date();let s=d.getFullYear()*372+d.getMonth()*31+d.getDate();const pool=ALL.filter(x=>x.id!=='kart'&&!x.neu&&!rec.includes(x)),pick=[];while(pick.length<8){s=(s*16807+11)%2147483647;const x=pool.splice(s%pool.length,1)[0];pick.push(x);}shelf('きょうの おすすめ',pick);}
 TABS.forEach(t=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.style.setProperty('--a',t.a);b.style.setProperty('--b',t.b);b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ic}</svg></span>${t.n}`;b.onclick=()=>{if(cur===t.k)return;Kids.tone(520+TABS.indexOf(t)*70,.09,'triangle',.09,0,1.3);show(t.k);};$('rail').appendChild(b);});
 $('logo').innerHTML=[...'ぱぱっとあそび'].map((c,i)=>`<i style="--i:${i};color:${['#FF6B5E','#FFCF33','#7BE36B','#6FD3FF','#FFFFFF','#FFA3C4','#FFB02E'][i]}">${c}</i>`).join('');
 const sp=()=>$('snd').setAttribute('aria-pressed',Kids.bgm());$('snd').onclick=()=>{Kids.bgm(!Kids.bgm());sp();};sp();

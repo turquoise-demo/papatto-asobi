@@ -12,7 +12,7 @@
 })();
 window.Kids=(()=>{
   // ジャンルごとの色（body[data-th]）。ゲームを増やしたら ここにも id を足す
-  const TH={easy:'oekaki bubbles memory music shapes mogura maze machigai fish hatake catch pet slide manekko men',learn:'kazu kotoba keisan dot tokei kage kaimono nazori',sport:'kart race hockey golf pk bowling hayaoshi basket',challenge:'tsumitsumi osoroi debut pyon penguin crepe robo kuzushi',story:'houkago'};
+  const TH={easy:'oekaki bubbles memory music shapes mogura maze machigai fish hatake catch pet slide manekko men densha machi salon',learn:'kazu kotoba keisan dot tokei kage kaimono nazori eigo',sport:'kart race hockey golf pk bowling hayaoshi basket ski',challenge:'tsumitsumi osoroi debut pyon penguin crepe robo kuzushi coaster crane domino tama reversi',story:'houkago'};
   const PAGE=(location.pathname.match(/games\/([\w-]+)\.html/)||[])[1]||'';
   const onBody=f=>document.body?f():addEventListener('DOMContentLoaded',f);
   onBody(()=>{if(PAGE)for(const k in TH)if(TH[k].split(' ').includes(PAGE))document.body.dataset.th=k;});
