@@ -17,3 +17,7 @@
 ## ボウリング（3D）
 - games/bowling.html ＋ games/bowl/physics.js（ピンの物理と点数計算）・main.js（画面と操作）。キャラと部品は games/kart/ のものを使う。
 - main.js や physics.js を変えたら bowling.html の `?v=` を上げる。
+
+## ロボバトル（3D）
+- games/robo.html ＋ games/robo/：fight.js（対戦の計算とコンピューターの考え方。画面なしで自動対戦テストができる）・model.js（ロボの形と動き）・stage.js（3ステージ）・main.js（画面・操作・演出）・robo.css。ロボ・技・ステージはすべてオリジナル。
+- 変えたら robo.html の `?v=` を上げる。`#cut` は共通部品（画面の切りかえ）が使う id なので、ゲーム側では使わない。
