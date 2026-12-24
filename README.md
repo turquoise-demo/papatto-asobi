@@ -13,3 +13,7 @@
 
 - 2026-12-24 全面刷新：ホームはジャンルのボタン（横＝左・縦＝下）＋看板＋一覧。ゲーム画面はジャンルごとに背景色が変わる。BGMはホームの♪で入/切（音を使うゲームでは鳴らさない＝kids.js の NOBGM）
 - 3Dカート `games/kart.html`：`games/kart/` の track.js（コースの形）・world.js（景色）・models.js（キャラとカート）・main.js（レース本体）・audio.js（音）・kart.css。3Dライブラリは three.js r170（MIT）を `shared/vendor/` に同梱。キャラ・コース・曲・アイテムはすべてオリジナル
+
+## ボウリング（3D）
+- games/bowling.html ＋ games/bowl/physics.js（ピンの物理と点数計算）・main.js（画面と操作）。キャラと部品は games/kart/ のものを使う。
+- main.js や physics.js を変えたら bowling.html の `?v=` を上げる。
