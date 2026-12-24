@@ -1,0 +1,26 @@
+/* 3Dゲーム 共通の画面（枠なし・全画面）。kids.css の あとに読む */
+:root{--it:max(10px,env(safe-area-inset-top,0px));--il:max(12px,env(safe-area-inset-left,0px));--ir:max(12px,env(safe-area-inset-right,0px));--ib:max(14px,env(safe-area-inset-bottom,0px))}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#home{position:fixed;left:var(--il);top:var(--it);z-index:7}
+#hud{position:fixed;z-index:3;top:var(--it);left:calc(var(--il) + 62px);right:var(--ir);min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+#hud>*{pointer-events:auto}#hud .sp{flex:1}#hud .score{font-size:18px;padding:7px 14px;pointer-events:none;white-space:nowrap}
+#hud img{width:30px;height:30px;margin:-5px 0}
+.t3{display:block}
+#tip{position:fixed;left:50%;bottom:calc(var(--ib) + var(--tb,0px));transform:translateX(-50%);z-index:3;background:rgba(20,28,64,.78);color:#fff;border-radius:22px;padding:9px 20px;font-size:15px;width:max-content;max-width:calc(100vw - 40px);box-sizing:border-box;text-align:center;pointer-events:none;word-break:keep-all;overflow-wrap:anywhere}
+#say{position:fixed;left:0;right:0;top:32%;z-index:4;text-align:center;font-size:clamp(40px,12vmin,110px);line-height:1.1;font-weight:900;color:#FFD23F;-webkit-text-stroke:.2em var(--navy);paint-order:stroke fill;pointer-events:none;opacity:0}
+#say.go{animation:say 1.5s}@keyframes say{0%{opacity:0;transform:scale(2) rotate(-6deg)}14%{opacity:1;transform:scale(.95) rotate(-3deg)}22%,78%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:translateY(-30px) rotate(-3deg)}}
+.overlay{position:fixed;background:linear-gradient(rgba(20,28,64,.42),rgba(20,28,64,.2) 40%,rgba(20,28,64,.55));overflow-y:auto;justify-content:safe center}
+.overlay .msg{font-size:clamp(32px,9vmin,74px);font-weight:900;color:#FFD23F;line-height:1.15}.overlay .sub{max-width:560px;-webkit-text-stroke:.28em rgba(20,28,64,.85);paint-order:stroke fill;font-size:17px}
+.choice{font-weight:900}.choice img{width:62px;height:62px}.choice.on,.pick.on{box-shadow:0 0 0 5px var(--accent),0 6px 0 rgba(20,28,64,.4)}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:680px}.pick{background:#fff;border:0;border-radius:18px;padding:4px;box-shadow:0 5px 0 rgba(20,28,64,.36)}.pick img{width:52px;height:52px;display:block}
+.pad3{position:fixed;z-index:3;bottom:var(--ib);display:flex;gap:12px;align-items:flex-end;pointer-events:none}.pad3>*{pointer-events:auto}.pad3.l{left:var(--il)}.pad3.r{right:var(--ir)}.pad3.c{left:50%;transform:translateX(-50%)}
+.pad3 .ctl{width:78px;height:78px}.pad3 .ctl.wide{width:auto;height:64px;padding:0 24px;font-size:19px}.pad3 .ctl svg{width:36px;height:36px}
+.card{background:#fff;color:var(--navy);border-radius:22px;padding:12px 20px}
+.ask{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc(var(--it) + 58px);background:#fff;color:var(--navy);border-radius:22px;padding:10px 22px;font-size:clamp(20px,5vmin,34px);font-weight:900;box-shadow:0 6px 0 rgba(20,28,64,.3);white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:8px}.ask img{width:54px;height:54px;margin:-6px 0}
+.ans{position:fixed;z-index:3;left:0;right:0;bottom:var(--ib);display:flex;gap:12px;justify-content:center;padding:0 14px;pointer-events:none}.ans button{pointer-events:auto;min-width:84px;max-width:170px;flex:1;height:78px;border:4px solid #fff;border-radius:24px;background:linear-gradient(#fff,#e3ebff);box-shadow:0 6px 0 rgba(20,28,64,.4);font-size:34px;font-weight:900;color:var(--navy);display:grid;place-items:center;padding:0}.ans button:active{transform:translateY(4px)}.ans img{width:66px;height:66px}.ans .ok{background:linear-gradient(#8bea8f,#33b85c);color:#fff}.ans .ng{opacity:.4}
+#boot{position:fixed;inset:0;z-index:9;background:var(--frame);color:#fff;display:grid;place-content:center;font-size:24px}
+@media (max-width:520px){#hud .score{font-size:15px;padding:6px 11px}#hud{gap:6px}.pad3 .ctl{width:68px;height:68px}.choices{gap:10px}.choice{min-width:100px;padding:10px 12px;font-size:16px}}
+@media (max-height:430px){.overlay{gap:9px}.overlay .msg{font-size:32px}.overlay .sub{font-size:14px;line-height:1.45}.choice img{width:48px;height:48px}.pick img{width:42px;height:42px}.pad3 .ctl{width:66px;height:66px}.ans button{height:62px;font-size:28px}.ans img{width:52px;height:52px}.ask{top:var(--it);padding:5px 16px;font-size:22px}.ask img{width:40px;height:40px}}
+body.tall:has(.pad3:not([hidden])) #tip{bottom:calc(var(--ib) + 96px)}body:has(.ans:not([hidden])) #tip{bottom:calc(var(--ib) + 96px)}
+.pad3[hidden],.ans[hidden]{display:none!important}
+#say{padding:0 10px}body.tall #say{font-size:clamp(34px,10.5vmin,90px)}
